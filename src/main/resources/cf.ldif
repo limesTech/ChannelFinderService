@@ -53,35 +53,35 @@ uidNumber: 23003
 gidNumber: 23003
 homeDirectory: /dev/null
 
-dn: uid=admin,ou=People,dc=cf,dc=local
-uid: admin
+dn: uid=admins,ou=People,dc=cf,dc=local
+uid: admins
 objectClass: account
 objectClass: posixAccount
 description: User with admin role
-cn: admin
-userPassword: 1234
+cn: admins
+userPassword: {SSHA}PQj+LA0beczCQfcIUWYWSThuvE9LdjG1
 uidNumber: 23004
 gidNumber: 23004
 homeDirectory: /dev/null
 
-dn: uid=property2,ou=People,dc=cf,dc=local
-uid: property2
+dn: uid=operators,ou=People,dc=cf,dc=local
+uid: operators
 objectClass: account
 objectClass: posixAccount
 description: User with property role
-cn: property2
-userPassword: {CRYPT}8t9ME8JP.TKdk
+cn: operators
+userPassword: {SSHA}D+lU34TpevbxF8PrjTtOQXMFp+gNdMXi
 uidNumber: 23005
 gidNumber: 23005
 homeDirectory: /dev/null
 
-dn: uid=channel2,ou=People,dc=cf,dc=local
-uid: channel2
+dn: uid=viewer,ou=People,dc=cf,dc=local
+uid: viewer
 objectClass: account
 objectClass: posixAccount
 description: User with channel role
-cn: channel2
-userPassword: {CRYPT}a6fXnuV.FAiR2
+cn: viewer
+userPassword:{SSHA}yewd9LjYzdvg6BLQuP2bzaXdsEJSLD0Z
 uidNumber: 23006
 gidNumber: 23006
 homeDirectory: /dev/null
@@ -137,6 +137,8 @@ objectClass: posixGroup
 description: cf-tags group
 gidNumber: 24006
 memberUid: tag
+memberUid: viewer
+menberUid: operators
 
 dn: cn=cf-properties,ou=Group,dc=cf,dc=local
 cn: cf-properties
@@ -144,7 +146,7 @@ objectClass: posixGroup
 description: cf-properties group
 gidNumber: 24007
 memberUid: property
-memberUid: property2
+memberUid: operators
 
 dn: cn=cf-channels,ou=Group,dc=cf,dc=local
 cn: cf-channels
@@ -152,11 +154,11 @@ objectClass: posixGroup
 description: cf-channels group
 gidNumber: 24008
 memberUid: channel
-memberUid: channel2
+memberUid: operators
 
 dn: cn=cf-admins,ou=Group,dc=cf,dc=local
 cn: cf-admins
 objectClass: posixGroup
 description: cf-admins group
 gidNumber: 24009
-memberUid: admin
+memberUid: admins
